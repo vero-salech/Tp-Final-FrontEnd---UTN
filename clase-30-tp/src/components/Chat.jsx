@@ -27,7 +27,7 @@ const Chat = () => {
 
     const currentTime = new Date()
     const newMessage = {
-      author: "Ana",
+      author: "me",
       time: currentTime.getHours() + ":" + currentTime.getMinutes(),
       text: text
     }
@@ -64,14 +64,21 @@ const Chat = () => {
         </div>
         <button onClick={handleLogout}>Cerrar sesión</button>
       </header>
+
       <div className="chat-body" ref={chatBodyRef}>
         {
-          selectedUser.messages.map((message) => <div key={message.id} className={`message ${message.author === "Ana" ? "me" : "received"}`}>
-            <p><b>{message.author}</b>: {message.text}</p>
-            <p className="timestamp">{message.time}</p>
-          </div>)
+          selectedUser.messages.map((message) =>
+            <div
+              key={message.id}
+              className={`message ${message.author === "me" ? "me" : "received"}`}
+            >
+              <p><b>{message.author}</b>: {message.text}</p>
+              <p className="timestamp">{message.time}</p>
+            </div>
+          )
         }
       </div>
+
       <div className="chat-input">
         <input
           type="text"

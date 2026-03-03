@@ -104,32 +104,6 @@ const users = [
       { author: "me", text: "Waiting response", time: "16:25" }
     ]
   },
-  {
-    id: 9,
-    firstName: "Isabella",
-    lastName: "Hernandez",
-    email: "isabella.hernandez@gmail.com",
-    password: "pepe123",
-    address: { country: "Chile" },
-    image: "https://i.pravatar.cc/150?img=9",
-    messages: [
-      { author: "Isabella", text: "Report sent", time: "17:02" },
-      { author: "me", text: "Received", time: "17:05" }
-    ]
-  },
-  {
-    id: 10,
-    firstName: "James",
-    lastName: "Lopez",
-    email: "james.lopez@gmail.com",
-    password: "pepe123",
-    address: { country: "Brazil" },
-    image: "https://i.pravatar.cc/150?img=10",
-    messages: [
-      { author: "James", text: "Meeting confirmed", time: "18:40" },
-      { author: "me", text: "See you then", time: "18:41" }
-    ]
-  }
 ];
 
 export { users }

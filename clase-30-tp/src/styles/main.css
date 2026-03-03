@@ -5,78 +5,159 @@
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-.app {
-  height: 100vh;
-  background-color: yellowgreen;
-  display: flex;
-  background-color: #f9f9f9;
+/* =========================
+   THEME (dark blue)
+========================= */
+:root {
+  --bg: #0b1220;
+  --panel: #0f1a2b;
+  --panel-2: #121f34;
+  --border: #22314d;
+
+  --text: #e6eefc;
+  --muted: #9fb3d9;
+
+  --accent: #3aa7ff;
+  --accent-2: #7dd3fc;
+
+  --bubble-me: #163a63;
+  --bubble-received: #0f2742;
 }
 
-aside {
-  background-color: #f0f2f5;
-  width: 260px;
-  padding: 20px;
-  overflow-y: scroll;
+/* ✅ Encerramos el scroll dentro de la app (no en toda la página) */
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* =========================
+   LAYOUT
+========================= */
+.app {
+  height: 100vh;
+  display: flex;
+  background-color: var(--bg);
+  overflow: hidden; /* ✅ evita que suba todo */
 }
 
 section {
   flex: 1;
 }
 
-/* aside styles */
+/* =========================
+   ASIDE
+========================= */
+aside {
+  background-color: var(--panel);
+  width: 280px;
+  padding: 0;              /* ✅ clave para sticky prolijo */
+  overflow-y: auto;        /* ✅ scroll solo acá */
+  border-right: 1px solid var(--border);
+}
+
+.aside-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--panel);
+  padding: 16px 16px 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
 
 aside h1 {
-  margin-bottom: 5px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
 }
 
 .search {
-  padding: 8px;
-  margin-bottom: 15px;
+  padding: 10px 12px;
   width: 100%;
   display: block;
-  border-radius: 4px;
-  border: 1px solid #ccc;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+}
+
+.search::placeholder {
+  color: var(--muted);
 }
 
 .not-found-text {
   font-size: 14px;
   text-align: center;
-  color: gray;
+  color: var(--muted);
+  margin-top: 12px;
 }
 
 ul {
   list-style: none;
+  padding: 12px 16px 16px 16px; /* ✅ padding de la lista (no del aside) */
 }
 
 li {
   margin-bottom: 10px;
   display: flex;
-  border-radius: 4px;
-  border-bottom: 1px solid #ddd;
-  padding: 10px;
+  align-items: center;
+  border-radius: 12px;
+  padding: 10px 12px;
   cursor: pointer;
   gap: 10px;
+  border: 1px solid transparent;
 }
 
 li:hover {
-  background-color: #e6e6e6;
+  background-color: var(--panel-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
 }
 
 li img {
-  width: 40px;
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
   border-radius: 50%;
 }
 
 li small {
   display: block;
-  color: gray;
+  color: var(--muted);
 }
 
-/* chat styles */
+.user-text strong {
+  display: block;
+}
 
+.last-message {
+  display: block;
+  margin-top: 4px;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  max-width: 190px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* =========================
+   CHAT
+========================= */
 .chat {
   display: flex;
   flex-direction: column;
+  height: 100vh;      /* ✅ ocupa todo el alto */
+  overflow: hidden;   /* ✅ scroll queda solo en .chat-body */
+  background: var(--bg);
 }
 
 .chat-cont-empty {
@@ -86,175 +167,267 @@ li small {
 }
 
 .chat-cont-empty p {
-  color: gray;
+  color: var(--muted);
 }
 
 .chat header {
-  border-bottom: 1px solid #ccc;
-  padding: 15px;
-  background-color: #fafafa;
+  padding: 14px 16px;
+  background-color: var(--panel);
+  border-bottom: 1px solid var(--border);
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
+}
+
+.chat header h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.chat header p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 2px;
 }
 
 .chat header button {
-  padding: 8px 15px;
-  border-radius: 4px;
-  border: 1px solid #ccc;
-  background-color: gray;
-  color: white;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background-color: transparent;
+  color: var(--text);
   cursor: pointer;
   transition: all .2s;
 }
 
+.chat header button:hover {
+  border-color: var(--accent);
+  color: var(--accent-2);
+}
+
+/* =========================
+   CHAT BODY + MESSAGES
+========================= */
 .chat-body {
   flex: 1;
-  overflow-y: auto;
+  overflow-y: auto; /* ✅ scroll solo acá */
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 10px;
+  padding: 14px;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(rgba(125, 211, 252, 0.12) 1px, transparent 1px),
+    radial-gradient(rgba(58, 167, 255, 0.12) 1px, transparent 1px);
+
+  background-size: 40px 40px, 60px 60px;
+  background-position: 0 0, 20px 20px;
 }
 
 .message {
-  background-color: yellow;
-  max-width: 400px;
-  padding: 10px;
-  border-radius: 4px;
-  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.192);
+  max-width: 70%;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.18);
   word-wrap: break-word;
-  background-color: #e4e6eb;
+  color: var(--text);
+}
+
+.message p {
+  font-size: 14px;
+  line-height: 1.25;
 }
 
 .message .timestamp {
-  color: gray;
+  color: var(--muted);
   font-size: 12px;
   text-align: end;
-  margin-top: 5px;
+  margin-top: 6px;
 }
 
-.received {
+.message.received {
   align-self: flex-start;
+  background-color: var(--bubble-received);
+  border-top-left-radius: 3px;
 }
 
-.me {
-  background-color: rgb(194, 236, 194);
-  align-self: end;
-  max-width: 400px;
+.message.me {
+  align-self: flex-end;
+  background-color: var(--bubble-me);
+  border-top-right-radius: 3px;
 }
 
-/* input styles */
-
+/* =========================
+   INPUT
+========================= */
 .chat-input {
-  padding: 10px;
+  padding: 12px 14px;
   display: flex;
   gap: 10px;
+  border-top: 1px solid var(--border);
+  background: var(--panel);
 }
 
 .chat-input input {
   flex: 1;
-  padding: 8px;
-  border-radius: 4px;
-  border: 1px solid #ccc;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+}
+
+.chat-input input::placeholder {
+  color: var(--muted);
 }
 
 .chat-input input:focus {
-  outline: 1px solid #9c9c9c;
+  outline: 1px solid var(--accent);
 }
 
 .chat-input button {
-  padding: 8px 15px;
-  border-radius: 4px;
-  border: 1px solid #ccc;
-  background-color: gray;
-  color: white;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background-color: var(--accent);
+  color: #081021;
   cursor: pointer;
   transition: all .2s;
 }
 
 .chat-input button:hover {
-  color: #888888;
-  background-color: white;
+  filter: brightness(1.05);
 }
 
-/* Not Found styles */
+/* =========================
+   NOT FOUND
+========================= */
 .cont-not-found {
   height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
   flex-direction: column;
+  gap: 10px;
 }
 
 .cont-not-found a {
   display: block;
-  background-color: rgb(79, 79, 79);
-  padding: 8px 16px;
+  background-color: var(--panel);
+  padding: 10px 16px;
   text-decoration: none;
-  color: white;
-  border-radius: 4px;
-  margin-top: 10px;
+  color: var(--text);
+  border-radius: 12px;
+  border: 1px solid var(--border);
 }
 
 .cont-not-found a:hover {
-  background-color: rgb(123, 123, 123);
+  border-color: var(--accent);
+  color: var(--accent-2);
 }
 
-/* login styles */
-
-/* Login styles */
-
-section form {
-  max-width: 360px;
-  margin: 30px auto;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  background-color: #ffffff;
-  padding: 24px;
-  border-radius: 6px;
-  box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.08);
-}
-
+/* =========================
+   LOGIN / REGISTER FORMS
+========================= */
 section .title-login {
   text-align: center;
   margin-top: 60px;
-  font-weight: 500;
+  font-weight: 600;
+  color: var(--text);
+}
+
+section form {
+  max-width: 380px;
+  margin: 24px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: var(--panel);
+  padding: 22px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.22);
 }
 
 section form input {
-  padding: 10px;
-  border-radius: 4px;
-  border: 1px solid #ccc;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
   font-size: 14px;
 }
 
+section form input::placeholder {
+  color: var(--muted);
+}
+
 section form input:focus {
-  outline: 1px solid #9c9c9c;
+  outline: 1px solid var(--accent);
 }
 
 section form button {
-  padding: 10px;
-  border-radius: 4px;
-  border: 1px solid #ccc;
-  background-color: gray;
-  color: white;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background-color: var(--accent);
+  color: #081021;
   cursor: pointer;
   transition: all .2s;
 }
 
 section form button:hover {
-  background-color: white;
-  color: #888888;
+  filter: brightness(1.05);
+}
+
+section form a {
+  color: var(--accent-2);
+  text-decoration: none;
+}
+
+section form a:hover {
+  filter: brightness(1.1);
 }
 
 .error-form {
   text-align: center;
-  color: rgb(216, 26, 26);
-  font-size: 15px;
+  color: rgb(255, 120, 120);
+  font-size: 14px;
 }
 
+/* =========================
+   Custom Scrollbar (Aside)
+========================= */
+
+/* Chrome, Edge, Safari */
+aside::-webkit-scrollbar {
+  width: 8px;
+}
+
+aside::-webkit-scrollbar-track {
+  background: var(--panel);
+}
+
+aside::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+
+aside::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Firefox */
+aside {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) var(--panel);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
 @media (max-width: 880px) {
   aside {
     display: none;
